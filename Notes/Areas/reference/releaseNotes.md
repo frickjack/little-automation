@@ -10,7 +10,7 @@ Notes:
 - update codebuild `buildSpec.yml` with automatic tagging to implement our [gitflow](../explanation/gitReleaseFlow.md) process
     * introduce `little codebuild`
     * [issue 26](https://github.com/frickjack/little-automation/issues/26)
-- [dev VPC](../../Projects/Active/2026DevVpc/README.md) project
+- [dev VPC](../../Archive/Completed/2026/devVpc/README.md) project
     * [devvpc](../../../AWS/lib/cloudformation/devVpc/README.md) cloudformation stack
     * [issue 25](https://github.com/frickjack/little-automation/issues/25)
 
