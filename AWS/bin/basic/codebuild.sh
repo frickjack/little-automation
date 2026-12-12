@@ -51,13 +51,58 @@ gh-log-filter() {
 }
 
 gh-pr-create() {
-   local branchName
-   branchName="$(git branch --show-current)" || return 1
-   gh pr create "$@" --title "$branchName" --base dev --body-file - <<EOM
+    local branchName
+    branchName="$(git branch --show-current)" || return 1
+    local base="dev"
+    local -a baseArgs=(--base "$base")
+    local -a args=( "$@" )
+    local i
+    for ((i=0; i < ${#args[@]}; ++i)); do
+        local arg="${args[$i]}"
+        if [[ "$arg" == "-B" || "$arg" == "--base" ]]; then
+            if ((i + 1 < ${#args[@]})); then
+                base="${args[$((i + 1))]}"
+                baseArgs=()
+                ((i += 1))
+            fi
+        elif [[ "$arg" == --base=* ]]; then
+            base="${arg#--base=}"
+            baseArgs=()
+        elif [[ "$arg" == -B=* ]]; then
+            base="${arg#-B=}"
+            baseArgs=()
+        elif [[ "$arg" == -B?* ]]; then
+            base="${arg#-B}"
+            baseArgs=()
+        fi
+    done
+    gh pr create "${baseArgs[@]}" "$@" --title "$branchName" --body-file - <<EOM
 ## Overview
 
-$(git --no-pager log --reverse origin/dev..HEAD | gh-log-filter)
+$(git --no-pager log --reverse "origin/$base..HEAD" | gh-log-filter)
 EOM
+}
+
+gh-main-merge() {
+    local tagName="$1"
+    [[ "$tagName" =~ ^(0|[1-9][0-9]*)\.([1-9][0-9]*[13579]|[13579])\.(0|[1-9][0-9]*)$ ]] || {
+        gen3_log_err "gh-main-merge invalid tag: $tagName"
+        return 1
+    }
+    (
+        set -e
+        git fetch
+        git show-ref --verify --quiet "refs/tags/$tagName" || {
+            gen3_log_err "tag does not exist: $tagName"
+            return 1
+        }
+        git checkout main
+        git pull --prune
+        git checkout -b "chore/merge-$tagName"
+        git merge -m "merge $tagName to main" "$tagName"
+        git push -u origin "$(git branch --show-current)"
+        gh-pr-create --base "main"
+    ) 1>&2
 }
 
 if [[ $# -lt 1 ]]; then
