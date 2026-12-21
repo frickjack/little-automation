@@ -41,3 +41,13 @@ Ex:
 ```
 little codebuild gh-pr-create --dry-run
 ```
+
+### gh-main-merge
+
+Merge a dev-branch tag (odd minor version) into a new branch off `main`,
+and submit a PR to github
+
+Ex:
+```
+little codebuild gh-main-merge 1.1.52
+```
