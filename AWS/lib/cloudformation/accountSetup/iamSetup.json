@@ -5,7 +5,7 @@
     "RegionList": {
       "Description" : "List of regions to restrict API calls to",
       "Type": "CommaDelimitedList",
-      "Default" : "us-east-1,us-east-2",
+      "Default" : "us-east-1,us-east-2,us-west-2,us-west-1",
       "ConstraintDescription" : "must be a list of region names"
     }
   },
@@ -60,9 +60,9 @@
             "arn:aws:iam::aws:policy/AWSCodeBuildDeveloperAccess",
             "arn:aws:iam::aws:policy/AWSWAFConsoleReadOnlyAccess",
             "arn:aws:iam::aws:policy/AWSCloudShellFullAccess",
-            "arn:aws:iam::aws:policy/AWSCloud9User",
             "arn:aws:iam::aws:policy/AmazonVPCReadOnlyAccess",
-            "arn:aws:iam::aws:policy/AmazonEC2ReadOnlyAccess"
+            "arn:aws:iam::aws:policy/AmazonEC2ReadOnlyAccess",
+            "arn:aws:iam::aws:policy/AmazonBedrockLimitedAccess"
           ],
           "MaxSessionDuration" : 3600,
           "Path" : "/littleware/account/user/",
@@ -94,7 +94,7 @@
           "ManagedPolicyArns": [
             "arn:aws:iam::aws:policy/AWSWAFConsoleReadOnlyAccess",
             "arn:aws:iam::aws:policy/AWSCloudShellFullAccess",
-            "arn:aws:iam::aws:policy/AWSCloud9Administrator"
+            "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
           ],
           "MaxSessionDuration" : 3600,
           "Path" : "/littleware/account/user/",
@@ -128,8 +128,11 @@
               "arn:aws:iam::aws:policy/IAMFullAccess",
               "arn:aws:iam::aws:policy/AWSWAFConsoleReadOnlyAccess",
               "arn:aws:iam::aws:policy/AWSCloudShellFullAccess",
-              "arn:aws:iam::aws:policy/AWSCloud9Administrator",
-              "arn:aws:iam::aws:policy/AWSServiceCatalogAdminReadOnlyAccess"
+              "arn:aws:iam::aws:policy/AWSServiceCatalogAdminReadOnlyAccess",
+              "arn:aws:iam::aws:policy/AmazonBedrockFullAccess",
+              "arn:aws:iam::aws:policy/AmazonQDeveloperAccess",
+              "arn:aws:iam::aws:policy/AmazonQFullAccess",
+              "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions"
           ],
           "MaxSessionDuration" : 3600,
           "Path" : "/littleware/account/user/",
@@ -296,7 +299,6 @@
             { "Ref" : "IamGroupDeveloper" }
           ],
           "Roles": [
-            { "Ref" : "IamRoleAdmin" },
             { "Ref" : "IamRoleOperator" },
             { "Ref" : "IamRoleDeveloper" }
           ]  
